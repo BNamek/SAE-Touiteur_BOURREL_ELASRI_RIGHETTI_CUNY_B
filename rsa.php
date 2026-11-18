@@ -1,6 +1,6 @@
 <?php
 
-function expmod(int $x,int $e,int $n){
+function expmod(int $x,int $e,int $n):int{
     //Le résultat final
     $resultat = 1;
     while($e != 0){
@@ -25,7 +25,7 @@ function expmod(int $x,int $e,int $n){
 echo "<br> ".expmod(2,30,9);
 
 
-function gcd(int $a,int $b){
+function gcd(int $a,int $b):int{
     while($b!=0){
         $reste = $a % $b;
         $a = $b;
@@ -35,7 +35,7 @@ function gcd(int $a,int $b){
 }
 echo "<br> ".gcd(12,26);
 
-function inverseMod(int $e,int $f){
+function inverseMod(int $e,int $f):?int{
     $r0 = $e;
     $u0 = 1;
     $r1 = $f;
@@ -51,8 +51,26 @@ function inverseMod(int $e,int $f){
         $u1 = $c2;
     }
     if($r0 != 1){
-        return '<br> Pas inversible';
+        return null;
     }else{
-        return "<br>".(($u0 % $f) + $f) % $f;
+        return (($u0 % $f) + $f) % $f;
     }
 }
+
+function RSAencrypt($x,$e,$n){
+    $res = expmod($x,$e,$n);
+    return $res;
+}
+
+echo "<br>".RSAencrypt(3,5,85);
+
+function RSAdecrypt($y,$e,$p,$q){
+    $n = $p*$q;
+    $euler = ($p-1)*($q-1);
+    $d = inverseMod($e,$euler);
+    $res = expmod($y,$d,$n);
+    return $res;
+}
+
+echo "<br>".RSAencrypt(3,5,85);
+echo "<br>".RSAdecrypt(2,5,5,17);
